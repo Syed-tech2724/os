@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS SEE - Study Guide with Answers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .question-block {
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+        }
+        
+        .question-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .question-title:hover {
+            background: #e8e8e8;
+            transform: translateX(5px);
+        }
+        
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-icon.open {
+            transform: rotate(180deg);
+        }
+        
+        .answer-content {
+            display: none;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 8px;
+            margin-top: 10px;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .answer-content.show {
+            display: block;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .answer-text {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1em;
+        }
+        
+        .answer-text p {
+            margin-bottom: 15px;
+        }
+        
+        .answer-text ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .answer-text li {
+            margin-bottom: 8px;
+        }
+        
+        .answer-text strong {
+            color: #667eea;
+        }
+        
+        .diagram {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+        
+        .diagram svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .meta-info {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        
+        .meta-info span {
+            margin-right: 20px;
+        }
+        
+        .key-point {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .important {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .question-title {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Operating System (OS)</h1>
+            <p>SEE Model Paper - Complete Study Guide</p>
+        </div>
+        
+        <div class="content">
+            <!-- SECTION 1: SHORT ANSWER QUESTIONS -->
+            <div class="section-title">Section 1: Short Answer Questions (Q.1)</div>
+            <p style="color: #666; margin-bottom: 20px;">These questions carry 1 mark each and cover all 5 units</p>
+            
+            <!-- Q1.a: Shell -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.a) What is Shell? What are the responsibilities of a Shell?</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>What is Shell?</strong></p>
+                        <p>A shell is an interface (program) between the user and the operating system. It takes your commands and tells the OS what to do with them. Think of it like a translator between you and the computer.</p>
+                        
+                        <p><strong>Responsibilities of Shell:</strong></p>
+                        <ul>
+                            <li><strong>Command Interpretation:</strong> It reads and understands the commands you type</li>
+                            <li><strong>Command Execution:</strong> It passes these commands to the OS to execute</li>
+                            <li><strong>Program Management:</strong> It can run programs in foreground or background</li>
+                            <li><strong>Input/Output Handling:</strong> It manages redirection of data (like piping commands together)</li>
+                            <li><strong>Environment Management:</strong> It manages variables and shell settings</li>
+                        </ul>
+                        
+                        <div class="key-point">
+                            <strong>Simple Example:</strong> When you type "ls" in terminal, the shell understands this command and asks the OS to list all files. The shell is your messenger!
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO1</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q1.b: Safe State -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.b) Write a short note on 'Safe State'?</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Safe State Definition:</strong></p>
+                        <p>A safe state is when the system is in a position to allocate resources to processes in such a way that no deadlock occurs. It means the system can complete all running processes without getting stuck.</p>
+                        
+                        <p><strong>Key Points:</strong></p>
+                        <ul>
+                            <li>In a safe state, there exists a sequence of processes that can be executed to completion</li>
+                            <li>Each process gets all resources it needs without deadlock</li>
+                            <li>The system is "safe" - it won't crash or get stuck</li>
+                            <li>This is checked using the Banker's Algorithm</li>
+                        </ul>
+                        
+                        <p><strong>Safe vs Unsafe State:</strong></p>
+                        <ul>
+                            <li><strong>Safe:</strong> System can guarantee all processes will finish</li>
+                            <li><strong>Unsafe:</strong> System might deadlock (get stuck) - no guarantee</li>
+                        </ul>
+                        
+                        <div class="key-point">
+                            <strong>Real Example:</strong> Imagine you're dividing cookies among children. A safe state is when you can give everyone their cookies without anyone crying (stuck waiting).
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO2</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q1.c: Copy-on-Write -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.c) Briefly Explain the term "Copy-on-Write"</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Copy-on-Write (CoW) Definition:</strong></p>
+                        <p>Copy-on-Write is a technique where when a process is created (forked), it initially shares the same memory with its parent process. Only when one process tries to WRITE (modify) the memory, a copy is made.</p>
+                        
+                        <p><strong>How it Works:</strong></p>
+                        <ul>
+                            <li><strong>Before Writing:</strong> Parent and child share same memory pages (saves space)</li>
+                            <li><strong>When Writing:</strong> OS detects the write attempt and creates a copy for that process</li>
+                            <li><strong>After Writing:</strong> Each process has its own separate memory</li>
+                        </ul>
+                        
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Saves memory - processes share when not modified</li>
+                            <li>Faster process creation (no need to copy everything immediately)</li>
+                            <li>More efficient resource usage</li>
+                        </ul>
+                        
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Before -->
+                                <text x="50" y="30" font-size="16" font-weight="bold" fill="#667eea">Before Copy-on-Write:</text>
+                                <rect x="30" y="50" width="140" height="80" fill="#e8f4f8" stroke="#667eea" stroke-width="2"/>
+                                <text x="50" y="85" font-size="12">Parent</text>
+                                <text x="50" y="105" font-size="10">Process</text>
+                                <text x="50" y="120" font-size="10">Memory</text>
+                                
+                                <rect x="210" y="50" width="140" height="80" fill="#e8f4f8" stroke="#667eea" stroke-width="2"/>
+                                <text x="230" y="85" font-size="12">Child</text>
+                                <text x="230" y="105" font-size="10">Process</text>
+                                <text x="230" y="120" font-size="10">(Shared)</text>
+                                
+                                <text x="180" y="75" font-size="10">↔ Shared Memory</text>
+                                
+                                <!-- Arrow -->
+                                <text x="200" y="180" font-size="14" text-anchor="middle">↓ Child tries to modify ↓</text>
+                                
+                                <!-- After -->
+                                <text x="50" y="220" font-size="16" font-weight="bold" fill="#667eea">After Copy-on-Write:</text>
+                                <rect x="30" y="240" width="140" height="80" fill="#fff3cd" stroke="#667eea" stroke-width="2"/>
+                                <text x="50" y="275" font-size="10">Parent Memory</text>
+                                <text x="50" y="290" font-size="10">(Original)</text>
+                                
+                                <rect x="210" y="240" width="140" height="80" fill="#d4edda" stroke="#28a745" stroke-width="2"/>
+                                <text x="230" y="275" font-size="10">Child Memory</text>
+                                <text x="230" y="290" font-size="10">(Copied)</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO3</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q1.d: Boot Control Block -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.d) Describe the term "Boot Control Block"? What kind of information is stored in it?</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Boot Control Block (BCB) Definition:</strong></p>
+                        <p>Boot Control Block is a special block of data stored at a specific location on the disk (usually the first block). It contains essential information needed to start (boot) the operating system.</p>
+                        
+                        <p><strong>Information Stored in BCB:</strong></p>
+                        <ul>
+                            <li><strong>Boot Code:</strong> The initial code that starts the OS loading process</li>
+                            <li><strong>Partition Information:</strong> Details about disk partitions</li>
+                            <li><strong>File System Type:</strong> What type of file system is used (FAT, NTFS, ext4, etc.)</li>
+                            <li><strong>Disk Geometry:</strong> Number of cylinders, heads, sectors</li>
+                            <li><strong>Bootstrap Loader:</strong> A small program that loads the actual OS kernel</li>
+                            <li><strong>OS Location:</strong> Where the operating system kernel is stored on disk</li>
+                        </ul>
+                        
+                        <div class="key-point">
+                            <strong>Simple Analogy:</strong> BCB is like an instruction manual on the first page of a book that tells you where to find chapter 1 (the actual OS). Without it, the computer wouldn't know how to start!
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO4</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q1.e: Program Threats -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.e) Define Program Threat. List any 4 Program Threats</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Program Threat Definition:</strong></p>
+                        <p>A program threat is a malicious code or program that tries to compromise the security of your computer system by exploiting vulnerabilities, stealing data, or causing harm.</p>
+                        
+                        <p><strong>4 Main Program Threats:</strong></p>
+                        <ul>
+                            <li><strong>Virus:</strong> Malicious code that attaches to legitimate programs and spreads when the program runs. Example: Damages files or steals data</li>
+                            <li><strong>Worm:</strong> Self-replicating malware that spreads over networks without human help. Example: Can fill up your computer memory</li>
+                            <li><strong>Trojan Horse:</strong> Disguises itself as legitimate software but contains harmful code. Example: Looks like a game but opens backdoors for hackers</li>
+                            <li><strong>Logic Bomb:</strong> Hidden code that executes when certain conditions are met. Example: Deletes files on a specific date</li>
+                        </ul>
+                        
+                        <div class="important">
+                            Other threats include: Spyware, Ransomware, Rootkits, Backdoors
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO5</span>
+                        <span>BTL: BTL1 (Remember)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q1.f: Swapping -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.f) What is Swapping? Why it is needed</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Swapping Definition:</strong></p>
+                        <p>Swapping is a process where parts of the computer's memory (RAM) that are not currently being used are moved to secondary storage (hard disk) to make space for new processes.</p>
+                        
+                        <p><strong>How Swapping Works:</strong></p>
+                        <ul>
+                            <li>OS identifies inactive pages/processes in RAM</li>
+                            <li>Moves them to disk (swap file/partition)</li>
+                            <li>Brings them back to RAM when needed</li>
+                            <li>This frees up RAM for new processes</li>
+                        </ul>
+                        
+                        <p><strong>Why Swapping is Needed:</strong></p>
+                        <ul>
+                            <li><strong>RAM Limitation:</strong> RAM is limited and expensive. Disk space is cheaper and larger</li>
+                            <li><strong>Run Large Programs:</strong> Allows running programs larger than physical RAM</li>
+                            <li><strong>Multitasking:</strong> Enables more programs to run simultaneously</li>
+                            <li><strong>Better Resource Usage:</strong> Keeps active processes in fast RAM</li>
+                            <li><strong>System Stability:</strong> Prevents system from running out of memory</li>
+                        </ul>
+                        
+                        <div class="key-point">
+                            <strong>Example:</strong> Like keeping active files on your desk and old files in storage - you use desk space (RAM) for what you need now, and archive the rest.
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO1</span>
+                        <span>BTL: BTL4 (Analyze)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTION 2: DETAILED QUESTIONS (Q2-Q7) -->
+            <div class="section-title">Section 2: Detailed Questions - Unit 1 (Q.2)</div>
+            <p style="color: #666; margin-bottom: 20px;">These questions carry 7M/5M - Select any 4 from Q.2 to Q.7</p>
+            
+            <!-- Q2.a: OS as Resource Manager -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>2.a) Operating System is called a Resource Manager. Justify the statement. (7M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Justification - Why OS is a Resource Manager:</strong></p>
+                        
+                        <p><strong>Definition:</strong> Operating System manages all hardware and software resources of the computer efficiently to ensure optimal performance.</p>
+                        
+                        <p><strong>Resources Managed by OS:</strong></p>
+                        <ul>
+                            <li><strong>CPU (Processor):</strong> Decides which process gets CPU time and for how long using scheduling</li>
+                            <li><strong>Memory (RAM):</strong> Allocates memory to processes and manages virtual memory</li>
+                            <li><strong>Disk Storage:</strong> Manages file system and disk space allocation</li>
+                            <li><strong>Peripherals:</strong> Manages printers, mouse, keyboard, network devices</li>
+                            <li><strong>Network:</strong> Manages network bandwidth and connections</li>
+                            <li><strong>Processes:</strong> Creates, schedules, and terminates processes</li>
+                        </ul>
+                        
+                        <p><strong>How OS Manages Resources:</strong></p>
+                        <ul>
+                            <li><strong>Allocation:</strong> Gives resources to processes that need them</li>
+                            <li><strong>Scheduling:</strong> Decides the order and timing of resource usage</li>
+                            <li><strong>Protection:</strong> Prevents conflicts between processes sharing resources</li>
+                            <li><strong>Deallocation:</strong> Recovers resources when processes finish</li>
+                        </ul>
+                        
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Central OS -->
+                                <circle cx="250" cy="200" r="80" fill="#667eea" stroke="#667eea" stroke-width="2" opacity="0.3"/>
+                                <circle cx="250" cy="200" r="60" fill="#667eea" stroke="#333" stroke-width="2"/>
+                                <text x="250" y="200" font-size="16" font-weight="bold" fill="white" text-anchor="middle" dy="0.3em">OS</text>
+                                <text x="250" y="220" font-size="11" fill="white" text-anchor="middle">Resource Manager</text>
+                                
+                                <!-- CPU -->
+                                <rect x="50" y="30" width="80" height="50" fill="#ff6b6b" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="90" y="65" font-size="12" font-weight="bold" text-anchor="middle">CPU</text>
+                                <line x1="90" y1="80" x2="180" y2="160" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                                
+                                <!-- Memory -->
+                                <rect x="370" y="30" width="80" height="50" fill="#4ecdc4" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="410" y="65" font-size="12" font-weight="bold" text-anchor="middle">Memory</text>
+                                <line x1="410" y1="80" x2="320" y2="160" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                                
+                                <!-- Disk -->
+                                <rect x="50" y="320" width="80" height="50" fill="#95e1d3" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="90" y="355" font-size="12" font-weight="bold" text-anchor="middle">Disk</text>
+                                <line x1="90" y1="320" x2="180" y2="240" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                                
+                                <!-- Peripherals -->
+                                <rect x="370" y="320" width="80" height="50" fill="#ffd700" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="410" y="345" font-size="10" font-weight="bold" text-anchor="middle">Peripherals</text>
+                                <text x="410" y="360" font-size="8" text-anchor="middle">(I/O Devices)</text>
+                                <line x1="410" y1="320" x2="320" y2="240" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                                
+                                <!-- Processes -->
+                                <rect x="200" y="120" width="100" height="40" fill="#9b59b6" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="250" y="145" font-size="12" font-weight="bold" fill="white" text-anchor="middle">Processes</text>
+                                <line x1="250" y1="160" x2="250" y2="140" stroke="#333" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                                
+                                <defs>
+                                    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#333"/>
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+                        
+                        <div class="key-point">
+                            <strong>Example:</strong> Just like a manager in a company allocates tasks to employees and manages resources, OS allocates CPU time to programs, RAM to processes, and disk space for files.
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO1</span>
+                        <span>BTL: BTL5 (Evaluate)</span>
+                        <span>Marks: 7M</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q2.b: OS Services -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>2.b) Define Operating System. List and explain various Services offered by it. (5M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Operating System Definition:</strong></p>
+                        <p>An Operating System is system software that acts as an intermediary between the user and computer hardware. It manages hardware resources and provides services that allow user programs to run efficiently.</p>
+                        
+                        <p><strong>Services Offered by OS:</strong></p>
+                        
+                        <p><strong>1. Process/Job Management:</strong> Creates, executes, and terminates programs. Manages which process runs when.</p>
+                        
+                        <p><strong>2. Memory Management:</strong> Allocates RAM to processes, manages virtual memory, and frees memory when done.</p>
+                        
+                        <p><strong>3. File Management:</strong> Organizes and manages files and directories on disk. Handles file creation, deletion, and access.</p>
+                        
+                        <p><strong>4. Device Management:</strong> Controls all input/output devices like printer, scanner, mouse, keyboard.</p>
+                        
+                        <p><strong>5. User Interface:</strong> Provides CLI (command line) or GUI (graphical) for user interaction.</p>
+                        
+                        <p><strong>6. Security & Protection:</strong> Protects data from unauthorized access through passwords, permissions.</p>
+                        
+                        <p><strong>7. Networking Services:</strong> Manages network connections and communication between computers.</p>
+                        
+                        <p><strong>8. Error Handling:</strong> Detects and handles errors gracefully so system doesn't crash.</p>
+                        
+                        <div class="key-point">
+                            <strong>Simple View:</strong> OS = Traffic Police of your computer! It directs data and programs to use resources in organized way.
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO1</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                        <span>Marks: 5M</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTION 3: UNIT-II QUESTIONS -->
+            <div class="section-title">Section 3: Detailed Questions - Unit 2 (Q.3)</div>
+            
+            <!-- Q3.a: Deadlock -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>3.a) Define deadlock. Elaborate the necessary conditions for deadlock to occur? Explain how you can prevent it. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Deadlock Definition:</strong></p>
+                        <p>A deadlock is a situation where two or more processes are blocked indefinitely waiting for each other to release resources. The system gets stuck and neither process can proceed.</p>
+                        
+                        <p><strong>4 Necessary Conditions for Deadlock (ALL must be true):</strong></p>
+                        
+                        <p><strong>1. Mutual Exclusion:</strong> A resource can be held by only one process at a time. Other processes must wait.</p>
+                        
+                        <p><strong>2. Hold and Wait:</strong> A process holding one resource can request additional resources and wait for them.</p>
+                        
+                        <p><strong>3. No Preemption:</strong> Resources cannot be forcefully taken from a process. Only the process can release them.</p>
+                        
+                        <p><strong>4. Circular Wait:</strong> A circular chain of processes exists where each process waits for resources held by the next process.</p>
+                        
+                        <p><strong>How to Prevent Deadlock:</strong></p>
+                        <p>Break any ONE of the 4 conditions:</p>
+                        
+                        <ul>
+                            <li><strong>Remove Mutual Exclusion:</strong> Allow resource sharing (hard for printers/devices)</li>
+                            <li><strong>Remove Hold and Wait:</strong> Force process to request ALL resources at once, not gradually</li>
+                            <li><strong>Allow Preemption:</strong> Forcefully take resources from processes when needed</li>
+                            <li><strong>Remove Circular Wait:</strong> Order resources and force processes to request in that order</li>
+                        </ul>
+                        
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Title -->
+                                <text x="250" y="25" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">Deadlock Circular Wait Example</text>
+                                
+                                <!-- Process P1 -->
+                                <circle cx="100" cy="150" r="40" fill="#ff6b6b" stroke="#333" stroke-width="2"/>
+                                <text x="100" y="160" font-size="14" font-weight="bold" fill="white" text-anchor="middle">P1</text>
+                                
+                                <!-- Process P2 -->
+                                <circle cx="400" cy="150" r="40" fill="#ff6b6b" stroke="#333" stroke-width="2"/>
+                                <text x="400" y="160" font-size="14" font-weight="bold" fill="white" text-anchor="middle">P2</text>
+                                
+                                <!-- Resource R1 -->
+                                <rect x="80" y="280" width="60" height="40" fill="#4ecdc4" stroke="#333" stroke-width="2" rx="3"/>
+                                <text x="110" y="308" font-size="12" font-weight="bold" text-anchor="middle">R1</text>
+                                
+                                <!-- Resource R2 -->
+                                <rect x="360" y="280" width="60" height="40" fill="#4ecdc4" stroke="#333" stroke-width="2" rx="3"/>
+                                <text x="390" y="308" font-size="12" font-weight="bold" text-anchor="middle">R2</text>
+                                
+                                <!-- P1 holds R1 -->
+                                <line x1="100" y1="190" x2="110" y2="280" stroke="#ff0000" stroke-width="2" stroke-dasharray="5,5"/>
+                                <text x="85" y="235" font-size="10" fill="#ff0000" font-weight="bold">Holds</text>
+                                
+                                <!-- P2 holds R2 -->
+                                <line x1="400" y1="190" x2="390" y2="280" stroke="#ff0000" stroke-width="2" stroke-dasharray="5,5"/>
+                                <text x="405" y="235" font-size="10" fill="#ff0000" font-weight="bold">Holds</text>
+                                
+                                <!-- P1 waits for R2 -->
+                                <line x1="140" y1="150" x2="360" y2="150" stroke="#0066ff" stroke-width="2.5" marker-end="url(#arrowblue)"/>
+                                <text x="250" y="140" font-size="10" fill="#0066ff" text-anchor="middle" font-weight="bold">Wants</text>
+                                
+                                <!-- P2 waits for R1 -->
+                                <line x1="360" y1="150" x2="140" y2="150" stroke="#0066ff" stroke-width="2.5" marker-end="url(#arrowblue)"/>
+                                <text x="250" y="165" font-size="10" fill="#0066ff" text-anchor="middle" font-weight="bold">Wants</text>
+                                
+                                <!-- Status box -->
+                                <rect x="20" y="320" width="460" height="25" fill="#fff3cd" stroke="#ffc107" stroke-width="1" rx="3"/>
+                                <text x="30" y="338" font-size="11" fill="#333"><tspan font-weight="bold">Status:</tspan> P1 holds R1 but needs R2 (held by P2). P2 holds R2 but needs R1 (held by P1). <tspan font-weight="bold">DEADLOCK!</tspan></text>
+                                
+                                <defs>
+                                    <marker id="arrowblue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#0066ff"/>
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO2</span>
+                        <span>BTL: BTL4 (Analyze)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q3.b: Scheduler Types -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>3.b) What is a Scheduler? Explain three types of Schedulers with neat diagram. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Scheduler Definition:</strong></p>
+                        <p>A scheduler is an OS module that decides which process/job gets CPU time and in what order. It manages process execution to maximize efficiency.</p>
+                        
+                        <p><strong>Three Types of Schedulers:</strong></p>
+                        
+                        <p><strong>1. Long-Term Scheduler (Job Scheduler):</strong></p>
+                        <ul>
+                            <li>Decides which job enters the ready queue</li>
+                            <li>Controls degree of multiprogramming</li>
+                            <li>Creates new processes from job pool</li>
+                            <li>Runs less frequently (seconds/minutes)</li>
+                        </ul>
+                        
+                        <p><strong>2. Short-Term Scheduler (CPU Scheduler):</strong></p>
+                        <ul>
+                            <li>Decides which process gets CPU from ready queue</li>
+                            <li>Runs very frequently (milliseconds)</li>
+                            <li>Fast execution required</li>
+                            <li>Determines time slice for each process</li>
+                        </ul>
+                        
+                        <p><strong>3. Medium-Term Scheduler (Swapping):</strong></p>
+                        <ul>
+                            <li>Removes processes from memory (swaps to disk)</li>
+                            <li>Brings processes back to memory when needed</li>
+                            <li>Manages memory usage</li>
+                            <li>Runs occasionally</li>
+                        </ul>
+                        
+                        <div class="diagram">
+                            <svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Job Pool -->
+                                <rect x="20" y="20" width="100" height="60" fill="#ffd700" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="70" y="55" font-size="12" font-weight="bold" text-anchor="middle">Job Pool</text>
+                                
+                                <!-- Long-Term Scheduler -->
+                                <path d="M 120 50 L 180 50" stroke="#ff6b6b" stroke-width="3" marker-end="url(#arrowred)"/>
+                                <rect x="140" y="25" width="80" height="30" fill="#ff6b6b" stroke="#333" stroke-width="2" rx="3"/>
+                                <text x="180" y="45" font-size="10" font-weight="bold" fill="white" text-anchor="middle">Long-Term</text>
+                                
+                                <!-- Ready Queue -->
+                                <rect x="220" y="20" width="100" height="60" fill="#4ecdc4" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="270" y="55" font-size="12" font-weight="bold" text-anchor="middle">Ready Queue</text>
+                                
+                                <!-- Short-Term Scheduler -->
+                                <path d="M 320 50 L 380 50" stroke="#9b59b6" stroke-width="3" marker-end="url(#arrowpurple)"/>
+                                <rect x="340" y="25" width="80" height="30" fill="#9b59b6" stroke="#333" stroke-width="2" rx="3"/>
+                                <text x="380" y="45" font-size="10" font-weight="bold" fill="white" text-anchor="middle">Short-Term</text>
+                                
+                                <!-- CPU -->
+                                <rect x="420" y="20" width="100" height="60" fill="#2ecc71" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="470" y="55" font-size="12" font-weight="bold" text-anchor="middle">CPU</text>
+                                
+                                <!-- Waiting Queue -->
+                                <rect x="220" y="120" width="100" height="60" fill="#f39c12" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="270" y="145" font-size="11" font-weight="bold" text-anchor="middle">Waiting</text>
+                                <text x="270" y="160" font-size="11" font-weight="bold" text-anchor="middle">Queue</text>
+                                
+                                <!-- Medium-Term Scheduler -->
+                                <rect x="340" y="120" width="80" height="60" fill="#e74c3c" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="380" y="135" font-size="9" font-weight="bold" fill="white" text-anchor="middle">Medium-</text>
+                                <text x="380" y="148" font-size="9" font-weight="bold" fill="white" text-anchor="middle">Term</text>
+                                <text x="380" y="161" font-size="8" fill="white" text-anchor="middle">(Swap)</text>
+                                
+                                <!-- Swap -->
+                                <path d="M 420 120 L 420 100" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrowyellow)"/>
+                                <path d="M 420 80 L 420 60" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrowyellow)"/>
+                                <text x="430" y="90" font-size="9" fill="#e74c3c" font-weight="bold">Swap</text>
+                                
+                                <!-- Disk -->
+                                <rect x="540" y="120" width="50" height="60" fill="#95a5a6" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="565" y="145" font-size="10" font-weight="bold" text-anchor="middle">Disk</text>
+                                <text x="565" y="160" font-size="10" font-weight="bold" text-anchor="middle">(Swap)</text>
+                                
+                                <!-- Arrows -->
+                                <path d="M 320 150 L 380 150" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrowyellow)"/>
+                                <path d="M 420 150 L 490 150" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrowyellow)"/>
+                                <path d="M 520 150 L 540 150" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#arrowyellow)"/>
+                                
+                                <!-- Process flow from CPU to Waiting -->
+                                <path d="M 470 80 L 320 120" stroke="#9b59b6" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowpurple)"/>
+                                <text x="380" y="95" font-size="9" fill="#9b59b6" font-weight="bold">I/O</text>
+                                
+                                <!-- Legend -->
+                                <rect x="20" y="240" width="560" height="190" fill="none" stroke="#ccc" stroke-width="1" rx="5"/>
+                                <text x="30" y="260" font-size="12" font-weight="bold" fill="#333">How Schedulers Work:</text>
+                                
+                                <text x="30" y="285" font-size="11" fill="#333"><tspan font-weight="bold">Long-Term Scheduler:</tspan> Picks jobs from pool → Sends to Ready Queue</text>
+                                <text x="30" y="305" font-size="11" fill="#333"><tspan font-weight="bold">Short-Term Scheduler:</tspan> Picks process from Ready → Gives CPU time</text>
+                                <text x="30" y="325" font-size="11" fill="#333"><tspan font-weight="bold">Medium-Term Scheduler:</tspan> Swaps processes between RAM ↔ Disk</text>
+                                
+                                <rect x="30" y="345" width="520" height="70" fill="#f0f0f0" stroke="#ccc" stroke-width="1" rx="3"/>
+                                <text x="40" y="360" font-size="10" fill="#333"><tspan font-weight="bold">Process Flow:</tspan> Job Pool → Ready Queue (Long-term)</text>
+                                <text x="40" y="378" font-size="10" fill="#333">→ CPU (Short-term) → Waiting (if I/O needed) → Back to Ready</text>
+                                <text x="40" y="396" font-size="10" fill="#333">Medium-term: Moves between RAM and Disk to manage memory</text>
+                                
+                                <defs>
+                                    <marker id="arrowred" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#ff6b6b"/>
+                                    </marker>
+                                    <marker id="arrowpurple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#9b59b6"/>
+                                    </marker>
+                                    <marker id="arrowyellow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#e74c3c"/>
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO2</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: UNIT-III QUESTIONS (Q.4) -->
+            <div class="section-title">Section 4: Detailed Questions - Unit 3 (Q.4)</div>
+
+            <!-- Q4.a: File Access Methods -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>4.a) Define File. List and Explain various File Access Methods. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>File Definition:</strong></p>
+                        <p>A file is a named collection of related information stored on secondary storage (like hard disk). It is the basic unit of data storage in a computer system.</p>
+
+                        <p><strong>File Access Methods:</strong></p>
+
+                        <p><strong>1. Sequential Access:</strong></p>
+                        <ul>
+                            <li>Data is read/written in sequence (one after another)</li>
+                            <li>Simple and easy to implement</li>
+                            <li>Example: Magnetic tapes, old file systems</li>
+                            <li>Operations: read_next, write_next, rewind</li>
+                        </ul>
+
+                        <p><strong>2. Direct Access (Random Access):</strong></p>
+                        <ul>
+                            <li>Any record can be accessed directly without reading previous records</li>
+                            <li>Uses block numbers to access data</li>
+                            <li>Example: Hard disks, optical disks</li>
+                            <li>Operations: read(n), write(n), where n is block number</li>
+                        </ul>
+
+                        <p><strong>3. Indexed Access:</strong></p>
+                        <ul>
+                            <li>Uses an index file to access data quickly</li>
+                            <li>Index contains pointers to actual data blocks</li>
+                            <li>Fast access but requires extra storage for index</li>
+                            <li>Example: Database systems</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sequential Access -->
+                                <text x="100" y="30" font-size="14" font-weight="bold" fill="#667eea" text-anchor="middle">Sequential Access</text>
+                                <rect x="30" y="45" width="140" height="180" fill="#e8f4f8" stroke="#667eea" stroke-width="2" rx="5"/>
+                                <text x="100" y="70" font-size="10" text-anchor="middle">Block 1</text>
+                                <text x="100" y="100" font-size="10" text-anchor="middle">Block 2</text>
+                                <text x="100" y="130" font-size="10" text-anchor="middle">Block 3</text>
+                                <text x="100" y="160" font-size="10" text-anchor="middle">...</text>
+                                <text x="100" y="190" font-size="10" text-anchor="middle">Block N</text>
+                                <path d="M 100 225 L 100 205" stroke="#ff6b6b" stroke-width="2" marker-end="url(#arrowred)"/>
+                                <text x="100" y="240" font-size="9" fill="#ff6b6b" text-anchor="middle">Must read all previous</text>
+
+                                <!-- Direct Access -->
+                                <text x="350" y="30" font-size="14" font-weight="bold" fill="#28a745" text-anchor="middle">Direct Access</text>
+                                <rect x="280" y="45" width="140" height="180" fill="#d4edda" stroke="#28a745" stroke-width="2" rx="5"/>
+                                <text x="350" y="70" font-size="10" text-anchor="middle">Block 1</text>
+                                <text x="350" y="100" font-size="10" text-anchor="middle">Block 2</text>
+                                <text x="350" y="130" font-size="10" text-anchor="middle">Block 3</text>
+                                <text x="350" y="160" font-size="10" text-anchor="middle">...</text>
+                                <text x="350" y="190" font-size="10" text-anchor="middle">Block N</text>
+                                <path d="M 350 225 L 350 70" stroke="#28a745" stroke-width="2" marker-end="url(#arrowgreen)"/>
+                                <text x="350" y="240" font-size="9" fill="#28a745" text-anchor="middle">Direct jump to any block</text>
+
+                                <defs>
+                                    <marker id="arrowred" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#ff6b6b"/>
+                                    </marker>
+                                    <marker id="arrowgreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#28a745"/>
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO3</span>
+                        <span>BTL: BTL3 (Apply)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4.b: Segmentation -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>4.b) What is Segmentation? Explain with a neat diagram. What are the advantages of Segmentation over Paging? (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Segmentation Definition:</strong></p>
+                        <p>Segmentation is a memory management technique that divides a program's memory into logical segments (code, data, stack, heap). Each segment has a name and size, making it easier to manage different types of data.</p>
+
+                        <p><strong>Types of Segments:</strong></p>
+                        <ul>
+                            <li><strong>Code Segment:</strong> Contains executable instructions</li>
+                            <li><strong>Data Segment:</strong> Contains global and static variables</li>
+                            <li><strong>Stack Segment:</strong> Stores function calls and local variables</li>
+                            <li><strong>Heap Segment:</strong> Dynamic memory allocation</li>
+                        </ul>
+
+                        <p><strong>Advantages of Segmentation over Paging:</strong></p>
+                        <ul>
+                            <li><strong>Logical View:</strong> Programs see memory as logical blocks, not fixed pages</li>
+                            <li><strong>No Internal Fragmentation:</strong> Segments fit exactly to size needed</li>
+                            <li><strong>Easy Sharing:</strong> Shared segments can be accessed by multiple processes</li>
+                            <li><strong>Protection:</strong> Different segments can have different protection levels</li>
+                            <li><strong>Simpler Code:</strong> Programmers can think in terms of logical units</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 550 400" xmlns="http://www.w3.org/2000/svg">
+                                <!-- User View -->
+                                <text x="100" y="30" font-size="14" font-weight="bold" fill="#667eea" text-anchor="middle">User's View</text>
+                                <rect x="30" y="45" width="140" height="150" fill="#e8f4f8" stroke="#667eea" stroke-width="2" rx="5"/>
+                                <text x="100" y="70" font-size="11" text-anchor="middle" font-weight="bold">main()</text>
+                                <text x="100" y="95" font-size="10" text-anchor="middle">function a()</text>
+                                <text x="100" y="120" font-size="10" text-anchor="middle">function b()</text>
+                                <text x="100" y="145" font-size="10" text-anchor="middle">global data</text>
+                                <text x="100" y="170" font-size="10" text-anchor="middle">heap</text>
+
+                                <!-- Physical Memory -->
+                                <text x="400" y="30" font-size="14" font-weight="bold" fill="#28a745" text-anchor="middle">Physical Memory</text>
+                                <rect x="330" y="45" width="140" height="200" fill="#d4edda" stroke="#28a745" stroke-width="2" rx="5"/>
+                                <rect x="340" y="55" width="120" height="30" fill="#ff6b6b" stroke="#333" stroke-width="1"/>
+                                <text x="400" y="75" font-size="10" fill="white" text-anchor="middle">Segment 0 (Code)</text>
+                                <rect x="340" y="90" width="120" height="30" fill="#ffd700" stroke="#333" stroke-width="1"/>
+                                <text x="400" y="110" font-size="10" fill="white" text-anchor="middle">Segment 1 (Data)</text>
+                                <rect x="340" y="125" width="120" height="30" fill="#9b59b6" stroke="#333" stroke-width="1"/>
+                                <text x="400" y="145" font-size="10" fill="white" text-anchor="middle">Segment 2 (Stack)</text>
+                                <rect x="340" y="160" width="120" height="30" fill="#4ecdc4" stroke="#333" stroke-width="1"/>
+                                <text x="400" y="180" font-size="10" fill="white" text-anchor="middle">Segment 3 (Heap)</text>
+                                <rect x="340" y="195" width="120" height="40" fill="#f39c12" stroke="#333" stroke-width="1"/>
+                                <text x="400" y="215" font-size="9" fill="white" text-anchor="middle">Free Space</text>
+
+                                <!-- Segment Table -->
+                                <text x="275" y="300" font-size="14" font-weight="bold" fill="#9b59b6" text-anchor="middle">Segment Table</text>
+                                <rect x="180" y="315" width="200" height="80" fill="#f0f0f0" stroke="#9b59b6" stroke-width="2" rx="5"/>
+                                <text x="195" y="340" font-size="10" font-weight="bold">Seg No</text>
+                                <text x="250" y="340" font-size="10" font-weight="bold">Base</text>
+                                <text x="310" y="340" font-size="10" font-weight="bold">Limit</text>
+                                <line x1="230" y1="345" x2="230" y2="385" stroke="#9b59b6" stroke-width="1"/>
+                                <line x1="290" y1="345" x2="290" y2="385" stroke="#9b59b6" stroke-width="1"/>
+                                <text x="195" y="365" font-size="10">0</text>
+                                <text x="250" y="365" font-size="10">1000</text>
+                                <text x="305" y="365" font-size="10">30K</text>
+                                <text x="195" y="385" font-size="10">1</text>
+                                <text x="250" y="385" font-size="10">2500</text>
+                                <text x="305" y="385" font-size="10">40K</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO3</span>
+                        <span>BTL: BTL4 (Analyze)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5: UNIT-IV QUESTIONS (Q.5) -->
+            <div class="section-title">Section 5: Detailed Questions - Unit 4 (Q.5)</div>
+
+            <!-- Q5.a: RAID -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>5.a) Explain RAID Structure. List the different Levels in RAID. Briefly explain them. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>RAID Definition:</strong></p>
+                        <p>RAID (Redundant Array of Independent Disks) is a technology that combines multiple physical disk drives into a single logical unit for better performance, reliability, and fault tolerance.</p>
+
+                        <p><strong>RAID Levels:</strong></p>
+
+                        <p><strong>RAID 0 (Striping):</strong></p>
+                        <ul>
+                            <li>Data is split across multiple disks</li>
+                            <li>Fast performance but NO redundancy</li>
+                            <li>If one disk fails, all data lost</li>
+                            <li>Minimum 2 disks required</li>
+                        </ul>
+
+                        <p><strong>RAID 1 (Mirroring):</strong></p>
+                        <ul>
+                            <li>Data is copied to identical disks</li>
+                            <li>Complete redundancy - if one disk fails, other has the data</li>
+                            <li>Slower write, fast read</li>
+                            <li>Expensive - requires double storage</li>
+                        </ul>
+
+                        <p><strong>RAID 5 (Striping with Parity):</strong></p>
+                        <ul>
+                            <li>Data + parity information distributed across all disks</li>
+                            <li>Can recover from single disk failure</li>
+                            <li>Good balance of performance and redundancy</li>
+                            <li>Minimum 3 disks required</li>
+                        </ul>
+
+                        <p><strong>RAID 6 (Double Parity):</strong></p>
+                        <ul>
+                            <li>Two parity blocks for extra protection</li>
+                            <li>Can recover from TWO disk failures</li>
+                            <li>More reliable than RAID 5</li>
+                            <li>Minimum 4 disks required</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 550 350" xmlns="http://www.w3.org/2000/svg">
+                                <!-- RAID 0 -->
+                                <text x="90" y="25" font-size="12" font-weight="bold" fill="#667eea" text-anchor="middle">RAID 0</text>
+                                <rect x="30" y="40" width="50" height="40" fill="#e8f4f8" stroke="#667eea" stroke-width="2" rx="3"/>
+                                <rect x="90" y="40" width="50" height="40" fill="#e8f4f8" stroke="#667eea" stroke-width="2" rx="3"/>
+                                <rect x="150" y="40" width="50" height="40" fill="#e8f4f8" stroke="#667eea" stroke-width="2" rx="3"/>
+                                <text x="115" y="95" font-size="9" text-anchor="middle">Data 1A</text>
+                                <text x="65" y="95" font-size="9" text-anchor="middle">Data 1A</text>
+                                <text x="165" y="95" font-size="9" text-anchor="middle">Data 1A</text>
+
+                                <!-- RAID 1 -->
+                                <text x="330" y="25" font-size="12" font-weight="bold" fill="#28a745" text-anchor="middle">RAID 1</text>
+                                <rect x="280" y="40" width="50" height="40" fill="#d4edda" stroke="#28a745" stroke-width="2" rx="3"/>
+                                <rect x="340" y="40" width="50" height="40" fill="#d4edda" stroke="#28a745" stroke-width="2" rx="3"/>
+                                <text x="305" y="95" font-size="9" text-anchor="middle">Copy</text>
+                                <text x="365" y="95" font-size="9" text-anchor="middle">Copy</text>
+                                <path d="M 305 75 L 365 75" stroke="#28a745" stroke-width="1.5" marker-end="url(#arrowgreen)"/>
+
+                                <!-- RAID 5 -->
+                                <text x="230" y="130" font-size="12" font-weight="bold" fill="#9b59b6" text-anchor="middle">RAID 5</text>
+                                <rect x="150" y="145" width="50" height="40" fill="#f0e6ff" stroke="#9b59b6" stroke-width="2" rx="3"/>
+                                <rect x="210" y="145" width="50" height="40" fill="#f0e6ff" stroke="#9b59b6" stroke-width="2" rx="3"/>
+                                <rect x="270" y="145" width="50" height="40" fill="#f0e6ff" stroke="#9b59b6" stroke-width="2" rx="3"/>
+                                <text x="175" y="200" font-size="9" text-anchor="middle">Data</text>
+                                <text x="235" y="200" font-size="9" text-anchor="middle">Data</text>
+                                <text x="295" y="200" font-size="9" text-anchor="middle">Parity</text>
+
+                                <!-- RAID 6 -->
+                                <text x="400" y="130" font-size="12" font-weight="bold" fill="#ff6b6b" text-anchor="middle">RAID 6</text>
+                                <rect x="350" y="145" width="40" height="40" fill="#ffe8e8" stroke="#ff6b6b" stroke-width="2" rx="3"/>
+                                <rect x="395" y="145" width="40" height="40" fill="#ffe8e8" stroke="#ff6b6b" stroke-width="2" rx="3"/>
+                                <rect x="440" y="145" width="40" height="40" fill="#ffe8e8" stroke="#ff6b6b" stroke-width="2" rx="3"/>
+                                <rect x="485" y="145" width="40" height="40" fill="#ffe8e8" stroke="#ff6b6b" stroke-width="2" rx="3"/>
+                                <text x="370" y="200" font-size="9" text-anchor="middle">D1</text>
+                                <text x="415" y="200" font-size="9" text-anchor="middle">D2</text>
+                                <text x="460" y="200" font-size="9" text-anchor="middle">P1</text>
+                                <text x="505" y="200" font-size="9" text-anchor="middle">P2</text>
+
+                                <!-- Legend -->
+                                <rect x="30" y="230" width="500" height="100" fill="#f9f9f9" stroke="#ccc" stroke-width="1" rx="5"/>
+                                <text x="40" y="250" font-size="11" font-weight="bold">Summary:</text>
+                                <text x="40" y="275" font-size="10">• RAID 0: Fast, No redundancy</text>
+                                <text x="40" y="295" font-size="10">• RAID 1: Complete mirror, expensive</text>
+                                <text x="220" y="275" font-size="10">• RAID 5: Parity protection, popular</text>
+                                <text x="220" y="295" font-size="10">• RAID 6: Double parity, highest protection</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO4</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5.b: Directory Implementation -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>5.b) List different Directory Implementation Techniques? Explain them in detail. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Directory Implementation Techniques:</strong></p>
+
+                        <p><strong>1. Linear List (Single-Level):</strong></p>
+                        <ul>
+                            <li>Simple list of file names with pointers to metadata</li>
+                            <li>Easy to implement but slow for large directories</li>
+                            <li>Good for small number of files</li>
+                            <li>Time complexity: O(n) for searching</li>
+                        </ul>
+
+                        <p><strong>2. Hash Table:</strong></p>
+                        <ul>
+                            <li>Uses hash function to convert file names to table indices</li>
+                            <li>Very fast search - O(1) average case</li>
+                            <li>Collision handling required</li>
+                            <li>Fixed size table may cause issues</li>
+                        </ul>
+
+                        <p><strong>3. Hierarchical Directory (Tree Structure):</strong></p>
+                        <ul>
+                            <li>Directories within directories (folders)</li>
+                            <li>Organized like a tree</li>
+                            <li>Easy to navigate and organize</li>
+                            <li>Modern OS use this (Windows Explorer, Unix)</li>
+                        </ul>
+
+                        <p><strong>4. B-Tree Based:</strong></p>
+                        <ul>
+                            <li>Uses B-tree data structure for efficient search</li>
+                            <li>O(log n) search time</li>
+                            <li>Good for very large directories</li>
+                            <li>Used in modern file systems (NTFS)</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Linear List -->
+                                <text x="100" y="30" font-size="12" font-weight="bold" fill="#667eea" text-anchor="middle">Linear List</text>
+                                <rect x="30" y="45" width="140" height="120" fill="#e8f4f8" stroke="#667eea" stroke-width="2" rx="3"/>
+                                <text x="100" y="65" font-size="9" text-anchor="middle">file1.txt → ptr</text>
+                                <text x="100" y="85" font-size="9" text-anchor="middle">file2.doc → ptr</text>
+                                <text x="100" y="105" font-size="9" text-anchor="middle">file3.jpg → ptr</text>
+                                <text x="100" y="125" font-size="9" text-anchor="middle">...</text>
+                                <text x="100" y="145" font-size="9" text-anchor="middle">fileN.pdf → ptr</text>
+                                <text x="100" y="180" font-size="9" fill="#667eea" text-anchor="middle">O(n) search</text>
+
+                                <!-- Hash Table -->
+                                <text x="350" y="30" font-size="12" font-weight="bold" fill="#28a745" text-anchor="middle">Hash Table</text>
+                                <rect x="280" y="45" width="140" height="120" fill="#d4edda" stroke="#28a745" stroke-width="2" rx="3"/>
+                                <text x="315" y="65" font-size="9" text-anchor="middle">[0] →</text>
+                                <text x="385" y="65" font-size="9" text-anchor="middle">file1</text>
+                                <text x="315" y="85" font-size="9" text-anchor="middle">[1] →</text>
+                                <text x="385" y="85" font-size="9" text-anchor="middle">file2</text>
+                                <text x="315" y="105" font-size="9" text-anchor="middle">[2] →</text>
+                                <text x="385" y="105" font-size="9" text-anchor="middle">file3</text>
+                                <text x="315" y="125" font-size="9" text-anchor="middle">...</text>
+                                <text x="385" y="145" font-size="9" text-anchor="middle">[N] →</text>
+                                <text x="350" y="180" font-size="9" fill="#28a745" text-anchor="middle">O(1) average</text>
+
+                                <!-- Tree Structure -->
+                                <text x="250" y="210" font-size="12" font-weight="bold" fill="#9b59b6" text-anchor="middle">Hierarchical</text>
+                                <circle cx="250" cy="240" r="15" fill="#9b59b6" stroke="#333" stroke-width="1"/>
+                                <text x="250" y="244" font-size="8" fill="white" text-anchor="middle">C:</text>
+                                <line x1="250" y1="225" x2="180" y2="270" stroke="#333" stroke-width="1"/>
+                                <line x1="250" y1="225" x2="320" y2="270" stroke="#333" stroke-width="1"/>
+                                <rect x="160" y="270" width="40" height="25" fill="#f0e6ff" stroke="#9b59b6" stroke-width="1" rx="2"/>
+                                <text x="180" y="288" font-size="8" text-anchor="middle">Docs</text>
+                                <rect x="300" y="270" width="40" height="25" fill="#f0e6ff" stroke="#9b59b6" stroke-width="1" rx="2"/>
+                                <text x="320" y="288" font-size="8" text-anchor="middle">Pics</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO4</span>
+                        <span>BTL: BTL4 (Analyze)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 6: UNIT-V QUESTIONS (Q.6) -->
+            <div class="section-title">Section 6: Detailed Questions - Unit 5 (Q.6)</div>
+
+            <!-- Q6.a: Cryptography -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>6.a) What is Cryptography? Explain Symmetric Key Encryption Technique with a diagram. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Cryptography Definition:</strong></p>
+                        <p>Cryptography is the practice of securing communication through encoding (encrypting) information so only authorized parties can read it. It protects data from unauthorized access.</p>
+
+                        <p><strong>Symmetric Key Encryption:</strong></p>
+                        <p>In symmetric encryption, the SAME key is used for both encryption and decryption. It's like having one key that locks and unlocks a safe.</p>
+
+                        <p><strong>How it Works:</strong></p>
+                        <ul>
+                            <li><strong>Sender:</strong> Encrypts message using secret key</li>
+                            <li><strong>Transmission:</strong> Encrypted message sent to receiver</li>
+                            <li><strong>Receiver:</strong> Decrypts using the SAME secret key</li>
+                        </ul>
+
+                        <p><strong>Examples:</strong></p>
+                        <ul>
+                            <li><strong>DES (Data Encryption Standard):</strong> 56-bit key, older</li>
+                            <li><strong>AES (Advanced Encryption Standard):</strong> 128/192/256-bit key, modern standard</li>
+                            <li><strong>RC4, Blowfish:</strong> Other popular algorithms</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sender -->
+                                <rect x="30" y="30" width="120" height="60" fill="#ff6b6b" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="90" y="65" font-size="14" font-weight="bold" fill="white" text-anchor="middle">Sender</text>
+
+                                <!-- Encryption Box -->
+                                <rect x="180" y="30" width="140" height="80" fill="#ffd700" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="250" y="55" font-size="12" font-weight="bold" text-anchor="middle">ENCRYPTION</text>
+                                <text x="250" y="75" font-size="10" text-anchor="middle">Algorithm: AES/DES</text>
+                                <text x="250" y="90" font-size="10" text-anchor="middle">Key: Same Key</text>
+
+                                <!-- Channel -->
+                                <rect x="30" y="150" width="440" height="50" fill="#f0f0f0" stroke="#ccc" stroke-width="2" rx="5"/>
+                                <text x="250" y="180" font-size="12" text-anchor="middle">Encrypted Message: #@$%^&*(!</text>
+
+                                <!-- Decryption Box -->
+                                <rect x="180" y="250" width="140" height="80" fill="#4ecdc4" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="250" y="275" font-size="12" font-weight="bold" text-anchor="middle">DECRYPTION</text>
+                                <text x="250" y="295" font-size="10" text-anchor="middle">Algorithm: AES/DES</text>
+                                <text x="250" y="310" font-size="10" text-anchor="middle">Key: Same Key</text>
+
+                                <!-- Receiver -->
+                                <rect x="30" y="250" width="120" height="60" fill="#28a745" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="90" y="285" font-size="14" font-weight="bold" fill="white" text-anchor="middle">Receiver</text>
+
+                                <!-- Arrows -->
+                                <line x1="150" y1="60" x2="180" y2="60" stroke="#333" stroke-width="2" marker-end="url(#arrowblack)"/>
+                                <line x1="320" y1="70" x2="350" y2="70" stroke="#333" stroke-width="2" marker-end="url(#arrowblack)"/>
+                                <line x1="350" y1="180" x2="320" y2="180" stroke="#333" stroke-width="2" marker-end="url(#arrowblack)"/>
+                                <line x1="180" y1="300" x2="150" y2="300" stroke="#333" stroke-width="2" marker-end="url(#arrowblack)"/>
+
+                                <!-- Key -->
+                                <rect x="380" y="100" width="80" height="30" fill="#9b59b6" stroke="#333" stroke-width="1" rx="3"/>
+                                <text x="420" y="120" font-size="10" fill="white" text-anchor="middle">SECRET KEY</text>
+                                <line x1="420" y1="100" x2="420" y2="130" stroke="#9b59b6" stroke-width="1"/>
+
+                                <defs>
+                                    <marker id="arrowblack" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#333"/>
+                                    </marker>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO5</span>
+                        <span>BTL: BTL3 (Apply)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6.b: Security and Protection -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>6.b) Define the terms, Security and Protection. List and explain different Security Problems. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Security Definition:</strong></p>
+                        <p>Security refers to protecting the system from unauthorized access, attacks, and damage. It ensures confidentiality, integrity, and availability of data.</p>
+
+                        <p><strong>Protection Definition:</strong></p>
+                        <p>Protection is a mechanism that controls access to system resources based on predefined rules. It ensures only authorized users can access specific resources.</p>
+
+                        <p><strong>Common Security Problems:</strong></p>
+
+                        <p><strong>1. Intrusion (Hacking):</strong></p>
+                        <ul>
+                            <li>Unauthorized person gains access to system</li>
+                            <li>Can steal data or cause damage</li>
+                            <li>Prevention: Strong passwords, firewalls</li>
+                        </ul>
+
+                        <p><strong>2. Viruses and Worms:</strong></p>
+                        <ul>
+                            <li>Malicious software that spreads</li>
+                            <li>Can damage files or steal information</li>
+                            <li>Prevention: Antivirus software</li>
+                        </ul>
+
+                        <p><strong>3. Trojan Horse:</strong></p>
+                        <ul>
+                            <li>Program disguised as legitimate software</li>
+                            <li>Contains hidden malicious code</li>
+                            <li>Prevention: Download from trusted sources</li>
+                        </ul>
+
+                        <p><strong>4. Denial of Service (DoS):</strong></p>
+                        <ul>
+                            <li>Attack that makes system unavailable</li>
+                            <li>Floods network with traffic</li>
+                            <li>Prevention: Firewalls, traffic filtering</li>
+                        </ul>
+
+                        <p><strong>5. Phishing:</strong></p>
+                        <ul>
+                            <li>Fake emails/messages to steal information</li>
+                            <li>Tricks users into revealing passwords</li>
+                            <li>Prevention: User awareness, verification</li>
+                        </ul>
+
+                        <div class="key-point">
+                            <strong>Remember:</strong> Security = External threats, Protection = Internal controls
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO5</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7: Page Replacement (SET-1) -->
+            <div class="section-title">Section 7: Page Replacement Algorithms (Q.7 - SET 1)</div>
+
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>7. Consider the following reference string: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1. Find the number of Page Faults with FIFO, Optimal Page replacement and LRU with four free frames which are empty initially. Which algorithm gives the minimum number of page faults? (12M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Reference String:</strong> 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1</p>
+                        <p><strong>Number of Frames:</strong> 4 (empty initially)</p>
+
+                        <p><strong>Page Replacement Algorithms Overview:</strong></p>
+                        <ul>
+                            <li><strong>FIFO:</strong> Removes the oldest page in memory</li>
+                            <li><strong>Optimal:</strong> Removes page not used for longest time in future</li>
+                            <li><strong>LRU:</strong> Removes page not used for longest time in past</li>
+                        </ul>
+
+                        <p><strong>FIFO Algorithm:</strong></p>
+                        <p>FIFO maintains a queue of pages in memory order. When replacement needed, remove the oldest page.</p>
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                            <tr style="background: #667eea; color: white;">
+                                <th style="padding: 6px; border: 1px solid #ddd;">Ref</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">F1</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">F2</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">F3</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">F4</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">Fault</th>
+                            </tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓ (7 out)</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">4</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">4</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓ (0 out)</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">4</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">4</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓ (4 out)</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓ (3 out)</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓ (2 out)</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                        </table>
+                        <p><strong>FIFO Total Page Faults:</strong> <strong style="color: #667eea;">10</strong></p>
+
+                        <p><strong>Optimal Algorithm:</strong></p>
+                        <p>Replaces the page that will NOT be used for the longest time in the future. This is the ideal algorithm but impractical.</p>
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                            <tr style="background: #28a745; color: white;">
+                                <th style="padding: 6px; border: 1px solid #ddd;">Ref</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">F1</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">F2</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">F3</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">F4</th>
+                                <th style="padding: 6px; border: 1px solid #ddd;">Fault</th>
+                            </tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">-</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">4</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">4</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">4</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">4</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">3</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">✓</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                            <tr><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">7</td><td style="padding: 6px; border: 1px solid #ddd;">0</td><td style="padding: 6px; border: 1px solid #ddd;">1</td><td style="padding: 6px; border: 1px solid #ddd;">2</td><td style="padding: 6px; border: 1px solid #ddd;">Hit</td></tr>
+                        </table>
+                        <p><strong>Optimal Total Page Faults:</strong> <strong style="color: #28a745;">9</strong></p>
+
+                        <p><strong>LRU Algorithm:</strong></p>
+                        <p>Replaces the page that was NOT used for the longest time in the past. Uses past behavior to predict future.</p>
+                        <p><strong>LRU Total Page Faults:</strong> <strong style="color: #9b59b6;">10</strong></p>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="30" y="30" width="100" height="60" fill="#28a745" stroke="#28a745" stroke-width="2" rx="5"/>
+                                <text x="80" y="65" font-size="14" font-weight="bold" fill="white" text-anchor="middle">Optimal</text>
+                                <text x="80" y="85" font-size="12" fill="white" text-anchor="middle">9 Faults</text>
+
+                                <rect x="150" y="30" width="100" height="60" fill="#667eea" stroke="#667eea" stroke-width="2" rx="5"/>
+                                <text x="200" y="65" font-size="14" font-weight="bold" fill="white" text-anchor="middle">FIFO</text>
+                                <text x="200" y="85" font-size="12" fill="white" text-anchor="middle">10 Faults</text>
+
+                                <rect x="270" y="30" width="100" height="60" fill="#9b59b6" stroke="#9b59b6" stroke-width="2" rx="5"/>
+                                <text x="320" y="65" font-size="14" font-weight="bold" fill="white" text-anchor="middle">LRU</text>
+                                <text x="320" y="85" font-size="12" fill="white" text-anchor="middle">10 Faults</text>
+                            </svg>
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Answer:</strong> Optimal Page Replacement gives minimum page faults (9). FIFO and LRU both give 10 faults.
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO3</span>
+                        <span>BTL: BTL3 (Apply)</span>
+                        <span>Marks: 12M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SET-2 STARTS HERE -->
+            <div class="section-title" style="background: #f39c12; color: white; padding: 15px; border-radius: 8px; margin-top: 40px;">📝 SET - 2 Questions</div>
+
+            <!-- SET-2 Q.1 -->
+            <div class="section-title">Set 2: Short Answer Questions (Q.1)</div>
+
+            <!-- Q1.a SET-2: System Call -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.a) Define a System Call. List any Five System Calls.</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>System Call Definition:</strong></p>
+                        <p>A system call is a request made by a program to the operating system for performing privileged operations. It's the interface between user programs and the OS kernel.</p>
+
+                        <p><strong>Five Important System Calls:</strong></p>
+                        <ul>
+                            <li><strong>fork():</strong> Creates a new process</li>
+                            <li><strong>exec():</strong> Replaces current process with new program</li>
+                            <li><strong>open()/close():</strong> Opens/closes a file</li>
+                            <li><strong>read()/write():</strong> Reads/writes data from/to files</li>
+                            <li><strong>wait()/exit():</strong> Process control operations</li>
+                        </ul>
+
+                        <div class="key-point">
+                            <strong>Simple Example:</strong> When you run a program to open a file, it uses system calls like open() and read() to access the file through the OS.
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO1</span>
+                        <span>BTL: BTL1 (Remember)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q1.b SET-2: Starvation -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.b) What is Starvation? How can starvation be eliminated?</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Starvation Definition:</strong></p>
+                        <p>Starvation occurs when a process is perpetually denied access to resources it needs because other processes are constantly given priority. The process keeps waiting indefinitely.</p>
+
+                        <p><strong>How Starvation Occurs:</strong></p>
+                        <ul>
+                            <li>In priority scheduling, low-priority processes may never get CPU</li>
+                            <li>If high-priority tasks keep arriving, low-priority ones wait forever</li>
+                        </ul>
+
+                        <p><strong>Solutions to Eliminate Starvation:</strong></p>
+                        <ul>
+                            <li><strong>Aging:</strong> Gradually increase priority of waiting processes</li>
+                            <li><strong>Round Robin:</strong> Give each process equal time slices</li>
+                            <li><strong>Fair Scheduling:</strong> Ensure no process waits indefinitely</li>
+                        </ul>
+
+                        <div class="key-point">
+                            <strong>Real Example:</strong> Like a restaurant where VIP customers keep arriving and regular customers never get served - they "starve" for service!
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO2</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q1.c SET-2: Virtual Memory -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.c) Write brief notes on Virtual Memory</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Virtual Memory Definition:</strong></p>
+                        <p>Virtual memory is a technique that allows programs to use more memory than physically available. It creates an illusion that the computer has more RAM than it actually has.</p>
+
+                        <p><strong>How it Works:</strong></p>
+                        <ul>
+                            <li>Uses disk space as "virtual RAM"</li>
+                            <li>Swaps pages between RAM and disk</li>
+                            <li>Each program sees a continuous address space</li>
+                        </ul>
+
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Run programs larger than physical RAM</li>
+                            <li>Better memory utilization</li>
+                            <li>Process isolation and protection</li>
+                            <li>Simpler programming - no memory limits</li>
+                        </ul>
+
+                        <div class="key-point">
+                            <strong>Example:</strong> Your computer has 4GB RAM but can run programs requiring 8GB - that's virtual memory at work!
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO3</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q1.d SET-2: Spooling -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.d) Briefly describe Spooling</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Spooling Definition:</strong></p>
+                        <p>SPOOL (Simultaneous Peripheral Operations On-Line) is a technique where data is temporarily stored in a buffer (usually disk) before being sent to a slow output device like a printer.</p>
+
+                        <p><strong>How Spooling Works:</strong></p>
+                        <ul>
+                            <li>Program sends data to disk buffer</li>
+                            <li>Spooler sends data to printer later</li>
+                            <li>Program can continue working</li>
+                        </ul>
+
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Print jobs queue up and print in order</li>
+                            <li>Multiple programs can "print" simultaneously</li>
+                            <li>Printer works independently of programs</li>
+                        </ul>
+
+                        <div class="key-point">
+                            <strong>Real Example:</strong> Print spooling - your document saves to queue and prints in background while you continue working!
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO4</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q1.e SET-2: Encryption -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.e) Differentiate Symmetric and Asymmetric Encryption Techniques</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Symmetric Encryption:</strong></p>
+                        <ul>
+                            <li>Same key for encryption and decryption</li>
+                            <li>Fast and efficient</li>
+                            <li>Key distribution is challenging</li>
+                            <li>Examples: AES, DES, Blowfish</li>
+                        </ul>
+
+                        <p><strong>Asymmetric Encryption:</strong></p>
+                        <ul>
+                            <li>Different keys - Public and Private</li>
+                            <li>Slower than symmetric</li>
+                            <li>Secure key distribution</li>
+                            <li>Examples: RSA, DSA, ECC</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Symmetric -->
+                                <rect x="30" y="30" width="180" height="60" fill="#e8f4f8" stroke="#667eea" stroke-width="2" rx="5"/>
+                                <text x="120" y="55" font-size="12" font-weight="bold" text-anchor="middle">Symmetric</text>
+                                <text x="120" y="75" font-size="10" text-anchor="middle">Same Key: Encryption = Decryption</text>
+                                <rect x="60" y="100" width="40" height="30" fill="#ff6b6b" stroke="#333" stroke-width="1" rx="2"/>
+                                <text x="80" y="120" font-size="8" fill="white" text-anchor="middle">Key</text>
+                                <line x1="100" y1="115" x2="130" y2="115" stroke="#333" stroke-width="1"/>
+                                <line x1="140" y1="115" x2="170" y2="115" stroke="#333" stroke-width="1"/>
+
+                                <!-- Asymmetric -->
+                                <rect x="290" y="30" width="180" height="60" fill="#d4edda" stroke="#28a745" stroke-width="2" rx="5"/>
+                                <text x="380" y="55" font-size="12" font-weight="bold" text-anchor="middle">Asymmetric</text>
+                                <text x="380" y="75" font-size="10" text-anchor="middle">Public Key + Private Key</text>
+                                <rect x="310" y="100" width="40" height="30" fill="#ff6b6b" stroke="#333" stroke-width="1" rx="2"/>
+                                <text x="330" y="120" font-size="8" fill="white" text-anchor="middle">Public</text>
+                                <rect x="410" y="100" width="40" height="30" fill="#28a745" stroke="#333" stroke-width="1" rx="2"/>
+                                <text x="430" y="120" font-size="8" fill="white" text-anchor="middle">Private</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO5</span>
+                        <span>BTL: BTL4 (Analyze)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q1.f SET-2: Cryptography -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>1.f) What is Cryptography? How it is helpful in providing Security?</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Cryptography Definition:</strong></p>
+                        <p>Cryptography is the science of securing information by converting it into an unreadable format (encryption) that can only be reversed (decryption) with the proper key.</p>
+
+                        <p><strong>How Cryptography Provides Security:</strong></p>
+                        <ul>
+                            <li><strong>Confidentiality:</strong> Only authorized people can read the message</li>
+                            <li><strong>Integrity:</strong> Data cannot be modified without detection</li>
+                            <li><strong>Authentication:</strong> Verifies identity of sender/receiver</li>
+                            <li><strong>Non-repudiation:</strong> Sender cannot deny sending the message</li>
+                        </ul>
+
+                        <div class="key-point">
+                            <strong>Real Example:</strong> When you see "https://" in a website, cryptography is protecting your data!
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO1</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SET-2 Q.2 -->
+            <div class="section-title">Set 2: Unit 1 Questions (Q.2)</div>
+
+            <!-- Q2.a SET-2: IPC -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>2.a) Define IPC? What is its importance? Explain any two IPC Mechanisms with neat diagrams. (7M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>IPC Definition:</strong></p>
+                        <p>IPC (Inter-Process Communication) is a mechanism that allows processes to communicate with each other and share data.</p>
+
+                        <p><strong>Importance of IPC:</strong></p>
+                        <ul>
+                            <li>Processes can cooperate on tasks</li>
+                            <li>Enables data sharing between processes</li>
+                            <li>Helps in building complex multi-process applications</li>
+                            <li>Improves system efficiency and modularity</li>
+                        </ul>
+
+                        <p><strong>IPC Mechanism 1: Pipes:</strong></p>
+                        <ul>
+                            <li>One-way communication channel</li>
+                            <li>Data flows from sender to receiver</li>
+                            <li>Parent-child processes communication</li>
+                        </ul>
+
+                        <p><strong>IPC Mechanism 2: Message Queues:</strong></p>
+                        <ul>
+                            <li>Messages stored in a queue</li>
+                            <li>Processes can send/receive messages</li>
+                            <li>Supports multiple processes</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 550 250" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Pipe -->
+                                <text x="150" y="25" font-size="14" font-weight="bold" fill="#667eea" text-anchor="middle">Pipe</text>
+                                <rect x="50" y="40" width="60" height="50" fill="#ff6b6b" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="80" y="70" font-size="12" fill="white" text-anchor="middle">Sender</text>
+                                <rect x="190" y="40" width="60" height="50" fill="#28a745" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="220" y="70" font-size="12" fill="white" text-anchor="middle">Receiver</text>
+                                <rect x="120" y="80" width="60" height="30" fill="#f0f0f0" stroke="#333" stroke-width="1"/>
+                                <text x="150" y="100" font-size="9" text-anchor="middle">Pipe</text>
+                                <line x1="110" y1="65" x2="120" y2="80" stroke="#333" stroke-width="2"/>
+                                <line x1="180" y1="80" x2="190" y2="65" stroke="#333" stroke-width="2"/>
+
+                                <!-- Message Queue -->
+                                <text x="420" y="25" font-size="14" font-weight="bold" fill="#28a745" text-anchor="middle">Message Queue</text>
+                                <rect x="340" y="40" width="60" height="50" fill="#ff6b6b" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="370" y="70" font-size="12" fill="white" text-anchor="middle">P1</text>
+                                <rect x="480" y="40" width="60" height="50" fill="#28a745" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="510" y="70" font-size="12" fill="white" text-anchor="middle">P2</text>
+                                <rect x="405" y="55" width="70" height="80" fill="#d4edda" stroke="#28a745" stroke-width="2" rx="5"/>
+                                <text x="440" y="80" font-size="9" text-anchor="middle">Msg 1</text>
+                                <text x="440" y="100" font-size="9" text-anchor="middle">Msg 2</text>
+                                <text x="440" y="120" font-size="9" text-anchor="middle">Msg 3</text>
+                                <line x1="400" y1="65" x2="405" y2="65" stroke="#333" stroke-width="2"/>
+                                <line x1="475" y1="95" x2="480" y2="65" stroke="#333" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO1</span>
+                        <span>BTL: BTL5 (Evaluate)</span>
+                        <span>Marks: 7M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2.b SET-2: Computing Environments -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>2.b) Explain different Computing Environments in detail. (5M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Computing Environments:</strong></p>
+
+                        <p><strong>1. Traditional Computing:</strong></p>
+                        <ul>
+                            <li>Single computer with one user</li>
+                            <li>Desktop/laptop usage</li>
+                            <li>All resources on local machine</li>
+                        </ul>
+
+                        <p><strong>2. Client-Server Computing:</strong></p>
+                        <ul>
+                            <li>Server provides services to clients</li>
+                            <li>Clients request, server responds</li>
+                            <li>Examples: Web servers, file servers</li>
+                        </ul>
+
+                        <p><strong>3. Parallel Computing:</strong></p>
+                        <ul>
+                            <li>Multiple processors work together</li>
+                            <li>Faster processing of complex tasks</li>
+                            <li>Used in scientific computations</li>
+                        </ul>
+
+                        <p><strong>4. Distributed Computing:</strong></p>
+                        <ul>
+                            <li>Multiple computers connected via network</li>
+                            <li>Share resources and workload</li>
+                            <li>Examples: Cloud computing, Grid computing</li>
+                        </ul>
+
+                        <p><strong>5. Mobile Computing:</strong></p>
+                        <ul>
+                            <li>Portable devices like phones, tablets</li>
+                            <li>Wireless network connectivity</li>
+                            <li>Location-based services</li>
+                        </ul>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO1</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                        <span>Marks: 5M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SET-2 Q.3 -->
+            <div class="section-title">Set 2: Unit 2 Questions (Q.3)</div>
+
+            <!-- Q3.a SET-2: CPU Scheduling -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>3.a) Draw Gantt Chart and find Average Waiting Time and Average Turnaround Time using FCFS & SJF algorithm. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Example Process Data:</strong></p>
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                            <tr style="background: #667eea; color: white;">
+                                <th style="padding: 8px; border: 1px solid #ddd;">Process</th>
+                                <th style="padding: 8px; border: 1px solid #ddd;">Arrival Time</th>
+                                <th style="padding: 8px; border: 1px solid #ddd;">Burst Time</th>
+                            </tr>
+                            <tr><td style="padding: 8px; border: 1px solid #ddd;">P1</td><td style="padding: 8px; border: 1px solid #ddd;">0</td><td style="padding: 8px; border: 1px solid #ddd;">10</td></tr>
+                            <tr><td style="padding: 8px; border: 1px solid #ddd;">P2</td><td style="padding: 8px; border: 1px solid #ddd;">1</td><td style="padding: 8px; border: 1px solid #ddd;">5</td></tr>
+                            <tr><td style="padding: 8px; border: 1px solid #ddd;">P3</td><td style="padding: 8px; border: 1px solid #ddd;">2</td><td style="padding: 8px; border: 1px solid #ddd;">8</td></tr>
+                        </table>
+
+                        <p><strong>FCFS Gantt Chart:</strong></p>
+                        <div style="background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px;">
+                            | P1 (0-10) | P2 (10-15) | P3 (15-23) |
+                        </div>
+
+                        <p><strong>FCFS Calculations:</strong></p>
+                        <ul>
+                            <li>Turnaround Time P1: 10-0 = 10</li>
+                            <li>Turnaround Time P2: 15-1 = 14</li>
+                            <li>Turnaround Time P3: 23-2 = 21</li>
+                            <li><strong>Average Turnaround:</strong> (10+14+21)/3 = 15</li>
+                        </ul>
+                        <ul>
+                            <li>Waiting Time P1: 0</li>
+                            <li>Waiting Time P2: 10-1 = 9</li>
+                            <li>Waiting Time P3: 15-2 = 13</li>
+                            <li><strong>Average Waiting:</strong> (0+9+13)/3 = 7.33</li>
+                        </ul>
+
+                        <p><strong>SJF (Non-preemptive) Gantt Chart:</strong></p>
+                        <div style="background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px;">
+                            | P2 (1-6) | P3 (6-14) | P1 (14-24) |
+                        </div>
+
+                        <p><strong>SJF Calculations:</strong></p>
+                        <ul>
+                            <li>Turnaround Time P1: 24-0 = 24</li>
+                            <li>Turnaround Time P2: 6-1 = 5</li>
+                            <li>Turnaround Time P3: 14-2 = 12</li>
+                            <li><strong>Average Turnaround:</strong> (24+5+12)/3 = 13.67</li>
+                        </ul>
+                        <ul>
+                            <li>Waiting Time P1: 14</li>
+                            <li>Waiting Time P2: 1-1 = 0</li>
+                            <li>Waiting Time P3: 6-2 = 4</li>
+                            <li><strong>Average Waiting:</strong> (14+0+4)/3 = 6</li>
+                        </ul>
+
+                        <div class="key-point">
+                            <strong>Result:</strong> SJF gives better average waiting time (6) than FCFS (7.33)
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO2</span>
+                        <span>BTL: BTL4 (Analyze)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3.b SET-2: Dining Philosophers -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>3.b) Define and explain Dining Philosophers Problem of Synchronization. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Dining Philosophers Problem Definition:</strong></p>
+                        <p>It's a classic synchronization problem where 5 philosophers sit at a round table, alternating between thinking and eating. Each philosopher needs 2 forks to eat, but there are only 5 forks (one between each pair).</p>
+
+                        <p><strong>The Problem:</strong></p>
+                        <ul>
+                            <li>Each philosopher picks up the fork on their left</li>
+                            <li>If all pick up left fork simultaneously, no one can eat</li>
+                            <li>This creates a deadlock situation</li>
+                        </ul>
+
+                        <p><strong>Solutions:</strong></p>
+                        <ul>
+                            <li><strong>Resource Hierarchy:</strong> Number forks, always pick lower numbered first</li>
+                            <li><strong>Arbitrator:</strong> Allow only 4 philosophers at a time</li>
+                            <li><strong>Asymmetric:</strong> Odd philosophers pick left first, even pick right first</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Table -->
+                                <circle cx="200" cy="180" r="120" fill="#f0e6ff" stroke="#9b59b6" stroke-width="2"/>
+
+                                <!-- Forks -->
+                                <line x1="200" y1="60" x2="200" y2="100" stroke="#333" stroke-width="3"/>
+                                <line x1="308" y1="118" x2="268" y2="148" stroke="#333" stroke-width="3"/>
+                                <line x1="308" y1="242" x2="268" y2="212" stroke="#333" stroke-width="3"/>
+                                <line x1="200" y1="300" x2="200" y2="260" stroke="#333" stroke-width="3"/>
+                                <line x1="92" y1="242" x2="132" y2="212" stroke="#333" stroke-width="3"/>
+                                <line x1="92" y1="118" x2="132" y2="148" stroke="#333" stroke-width="3"/>
+
+                                <!-- Philosophers -->
+                                <circle cx="200" cy="80" r="25" fill="#ff6b6b" stroke="#333" stroke-width="2"/>
+                                <text x="200" y="85" font-size="12" fill="white" text-anchor="middle">P1</text>
+
+                                <circle cx="308" cy="138" r="25" fill="#ffd700" stroke="#333" stroke-width="2"/>
+                                <text x="308" y="143" font-size="12" fill="white" text-anchor="middle">P2</text>
+
+                                <circle cx="308" cy="222" r="25" fill="#28a745" stroke="#333" stroke-width="2"/>
+                                <text x="308" y="227" font-size="12" fill="white" text-anchor="middle">P3</text>
+
+                                <circle cx="200" cy="280" r="25" fill="#9b59b6" stroke="#333" stroke-width="2"/>
+                                <text x="200" y="285" font-size="12" fill="white" text-anchor="middle">P4</text>
+
+                                <circle cx="92" cy="222" r="25" fill="#4ecdc4" stroke="#333" stroke-width="2"/>
+                                <text x="92" y="227" font-size="12" fill="white" text-anchor="middle">P5</text>
+
+                                <circle cx="92" cy="138" r="25" fill="#667eea" stroke="#333" stroke-width="2"/>
+                                <text x="92" y="143" font-size="12" fill="white" text-anchor="middle">P6</text>
+
+                                <text x="200" y="330" font-size="11" fill="#333" text-anchor="middle">5 philosophers, 5 forks - classic deadlock problem</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO2</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SET-2 Q.4 -->
+            <div class="section-title">Set 2: Unit 3 Questions (Q.4)</div>
+
+            <!-- Q4.a SET-2: Fragmentation -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>4.a) What is Fragmentation? Compare Internal and External Fragmentation. How to overcome them? (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Fragmentation Definition:</strong></p>
+                        <p>Fragmentation occurs when free memory is divided into small blocks and cannot be used to satisfy a large request, even though total free space is enough.</p>
+
+                        <p><strong>Internal Fragmentation:</strong></p>
+                        <ul>
+                            <li>Wasted memory inside allocated blocks</li>
+                            <li>Due to fixed block sizes</li>
+                            <li>Memory allocated is slightly more than requested</li>
+                            <li><strong>Example:</strong> Request 10KB, allocated 12KB, 2KB wasted</li>
+                        </ul>
+
+                        <p><strong>External Fragmentation:</strong></p>
+                        <ul>
+                            <li>Free memory scattered in small chunks</li>
+                            <li>Total free memory is enough but cannot allocate</li>
+                            <li>Occurs when memory is allocated and freed randomly</li>
+                            <li><strong>Example:</strong> Many small gaps between allocated blocks</li>
+                        </ul>
+
+                        <p><strong>Solutions:</strong></p>
+                        <ul>
+                            <li><strong>Compaction:</strong> Move all processes together to create large block</li>
+                            <li><strong>Paging:</strong> Use fixed-size pages to reduce internal fragmentation</li>
+                            <li><strong>Segmentation:</strong> Variable-sized segments reduce internal fragmentation</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Internal -->
+                                <text x="130" y="25" font-size="12" font-weight="bold" fill="#ff6b6b" text-anchor="middle">Internal Fragmentation</text>
+                                <rect x="30" y="40" width="200" height="60" fill="#ffe8e8" stroke="#ff6b6b" stroke-width="2" rx="3"/>
+                                <rect x="40" y="50" width="80" height="40" fill="#ff6b6b" stroke="#333"/>
+                                <text x="80" y="75" font-size="9" fill="white" text-anchor="middle">Alloc 10KB</text>
+                                <text x="80" y="90" font-size="8" fill="#333">req 8KB</text>
+                                <text x="160" y="75" font-size="9" fill="#666" text-anchor="middle">2KB wasted</text>
+
+                                <!-- External -->
+                                <text x="380" y="25" font-size="12" font-weight="bold" fill="#28a745" text-anchor="middle">External Fragmentation</text>
+                                <rect x="270" y="40" width="200" height="60" fill="#d4edda" stroke="#28a745" stroke-width="2" rx="3"/>
+                                <rect x="280" y="50" width="30" height="40" fill="#28a745" stroke="#333"/>
+                                <rect x="320" y="50" width="20" height="40" fill="#28a745" stroke="#333"/>
+                                <rect x="350" y="50" width="40" height="40" fill="#28a745" stroke="#333"/>
+                                <rect x="400" y="50" width="15" height="40" fill="#28a745" stroke="#333"/>
+                                <rect x="425" y="50" width="25" height="40" fill="#28a745" stroke="#333"/>
+                                <text x="350" y="110" font-size="9" fill="#666" text-anchor="middle">Gaps too small for large process</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO3</span>
+                        <span>BTL: BTL4 (Analyze)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4.b SET-2: Memory Allocation -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>4.b) Explain First Fit, Best Fit and Worst fit allocation algorithms with suitable example. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Memory Allocation Algorithms:</strong></p>
+
+                        <p><strong>1. First Fit:</strong></p>
+                        <ul>
+                            <li>Allocate first hole that is big enough</li>
+                            <li>Fast - doesn't search unnecessarily</li>
+                            <li>May leave large gaps towards end</li>
+                        </ul>
+
+                        <p><strong>2. Best Fit:</strong></p>
+                        <ul>
+                            <li>Allocate smallest hole that is big enough</li>
+                            <li>Reduces wasted space</li>
+                            <li>Slower - must search all holes</li>
+                        </ul>
+
+                        <p><strong>3. Worst Fit:</strong></p>
+                        <ul>
+                            <li>Allocate largest hole available</li>
+                            <li>Creates largest remaining hole</li>
+                            <li>Good for large requests</li>
+                        </ul>
+
+                        <p><strong>Example:</strong></p>
+                        <p>Holes: 10KB, 20KB, 15KB, 18KB | Request: 12KB</p>
+                        <ul>
+                            <li><strong>First Fit:</strong> 20KB hole → leaves 8KB</li>
+                            <li><strong>Best Fit:</strong> 15KB hole → leaves 3KB</li>
+                            <li><strong>Worst Fit:</strong> 20KB hole → leaves 8KB</li>
+                        </ul>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO3</span>
+                        <span>BTL: BTL3 (Apply)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SET-2 Q.5 -->
+            <div class="section-title">Set 2: Unit 4 Questions (Q.5)</div>
+
+            <!-- Q5.a SET-2: Disk Scheduling -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>5.a) Illustrate the following Disk Scheduling Techniques with examples: LOOK, C-LOOK, C-SCAN. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Disk Scheduling Algorithms:</strong></p>
+
+                        <p><strong>1. LOOK (Elevator Algorithm):</strong></p>
+                        <ul>
+                            <li>Head moves in one direction servicing requests</li>
+                            <li>Reverses direction when no more requests ahead</li>
+                            <li>Like an elevator - visits floors in order</li>
+                            <li>Example: Requests at 10, 45, 70, 22 | Head at 20 → goes to 70 then reverses</li>
+                        </ul>
+
+                        <p><strong>2. C-LOOK:</strong></p>
+                        <ul>
+                            <li>Circular LOOK - head moves in one direction</li>
+                            <li>Jumps back to beginning after reaching end</li>
+                            <li>Does not service on return trip</li>
+                            <li>More uniform wait time than LOOK</li>
+                        </ul>
+
+                        <p><strong>3. C-SCAN (Circular SCAN):</strong></p>
+                        <ul>
+                            <li>Head moves like a clock hand</li>
+                            <li>Services all requests in one direction</li>
+                            <li>Jumps to beginning after reaching end</li>
+                            <li>Equal wait time for all tracks</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- LOOK -->
+                                <text x="120" y="25" font-size="12" font-weight="bold" fill="#667eea" text-anchor="middle">LOOK</text>
+                                <line x1="30" y1="80" x2="210" y2="80" stroke="#667eea" stroke-width="2"/>
+                                <line x1="30" y1="75" x2="30" y2="85" stroke="#333" stroke-width="1"/>
+                                <line x1="210" y1="75" x2="210" y2="85" stroke="#333" stroke-width="1"/>
+                                <text x="30" y="100" font-size="9" text-anchor="middle">0</text>
+                                <text x="210" y="100" font-size="9" text-anchor="middle">100</text>
+                                <text x="120" y="120" font-size="9" text-anchor="middle">→ then reverses ←</text>
+
+                                <!-- C-LOOK -->
+                                <text x="380" y="25" font-size="12" font-weight="bold" fill="#28a745" text-anchor="middle">C-LOOK</text>
+                                <line x1="300" y1="80" x2="380" y2="50" stroke="#28a745" stroke-width="2"/>
+                                <line x1="380" y1="50" x2="460" y2="80" stroke="#28a745" stroke-width="2"/>
+                                <line x1="460" y1="80" x2="380" y2="110" stroke="#28a745" stroke-width="2"/>
+                                <line x1="380" y1="110" x2="300" y2="80" stroke="#28a745" stroke-width="2"/>
+                                <text x="380" y="130" font-size="9" text-anchor="middle">jump back to start</text>
+
+                                <!-- C-SCAN -->
+                                <text x="250" y="160" font-size="12" font-weight="bold" fill="#9b59b6" text-anchor="middle">C-SCAN</text>
+                                <circle cx="250" cy="185" r="30" fill="none" stroke="#9b59b6" stroke-width="2"/>
+                                <circle cx="250" cy="185" r="3" fill="#9b59b6"/>
+                                <text x="290" y="185" font-size="8" fill="#333">sweeps like clock</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO4</span>
+                        <span>BTL: BTL3 (Apply)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5.b SET-2: NFS -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>5.b) Apply the concept of Network File System (NFS) and its protocols to illustrate how files are accessed and shared between client and server. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>NFS Definition:</strong></p>
+                        <p>Network File System (NFS) allows clients to access files over a network as if they were local. It's a distributed file system protocol.</p>
+
+                        <p><strong>How NFS Works:</strong></p>
+                        <ul>
+                            <li><strong>Server:</strong> Exports directories to network</li>
+                            <li><strong>Client:</strong> Mounts remote directory locally</li>
+                            <li><strong>Protocol:</strong> Uses RPC (Remote Procedure Call)</li>
+                        </ul>
+
+                        <p><strong>File Access Process:</strong></p>
+                        <ol>
+                            <li>Client requests file access</li>
+                            <li>NFS client sends request to NFS server</li>
+                            <li>Server retrieves file from local disk</li>
+                            <li>Server sends file data to client</li>
+                            <li>Client accesses file as if local</li>
+                        </ol>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 450 220" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Server -->
+                                <rect x="30" y="40" width="120" height="80" fill="#667eea" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="90" y="70" font-size="14" font-weight="bold" fill="white" text-anchor="middle">NFS Server</text>
+                                <text x="90" y="95" font-size="10" fill="white" text-anchor="middle">/shared/files</text>
+
+                                <!-- Client -->
+                                <rect x="300" y="40" width="120" height="80" fill="#28a745" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="360" y="70" font-size="14" font-weight="bold" fill="white" text-anchor="middle">NFS Client</text>
+                                <text x="360" y="95" font-size="10" fill="white" text-anchor="middle">/mnt/server</text>
+
+                                <!-- Network -->
+                                <rect x="160" y="70" width="130" height="40" fill="#f0f0f0" stroke="#ccc" stroke-width="2" rx="5"/>
+                                <text x="225" y="95" font-size="10" text-anchor="middle">Network (TCP/IP)</text>
+
+                                <!-- Arrows -->
+                                <line x1="150" y1="80" x2="160" y2="80" stroke="#333" stroke-width="2" marker-end="url(#arrowblack)"/>
+                                <line x1="290" y1="80" x2="300" y2="80" stroke="#333" stroke-width="2" marker-end="url(#arrowblack)"/>
+
+                                <!-- RPC -->
+                                <text x="225" y="140" font-size="10" fill="#666" text-anchor="middle">Protocol: RPC over TCP/UDP</text>
+                                <text x="225" y="160" font-size="10" fill="#666" text-anchor="middle">Port: 2049 (NFS)</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO4</span>
+                        <span>BTL: BTL3 (Apply)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SET-2 Q.6 -->
+            <div class="section-title">Set 2: Unit 5 Questions (Q.6)</div>
+
+            <!-- Q6.a SET-2: Security Violations -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>6.a) Write short notes on different Security Violations Methods with suitable diagram. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Security Violations:</strong></p>
+
+                        <p><strong>1. Masquerading:</strong></p>
+                        <ul>
+                            <li>Attacker pretends to be authorized user</li>
+                            <li>Uses stolen credentials</li>
+                            <li>Example: Using someone else's login</li>
+                        </ul>
+
+                        <p><strong>2. Traffic Analysis:</strong></p>
+                        <ul>
+                            <li>Monitoring network traffic patterns</li>
+                            <li>Can deduce sensitive information</li>
+                            <li>Example: Knowing when data is transmitted</li>
+                        </ul>
+
+                        <p><strong>3. Leakage:</strong></p>
+                        <ul>
+                            <li>Unauthorized disclosure of information</li>
+                            <li>Through improper permissions</li>
+                            <li>Example: Public access to private files</li>
+                        </ul>
+
+                        <p><strong>4. Denial of Service:</strong></p>
+                        <ul>
+                            <li>Making system unavailable to users</li>
+                            <li>Flooding with requests</li>
+                            <li>Example: DDoS attack</li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Attacker -->
+                                <rect x="30" y="30" width="80" height="50" fill="#ff6b6b" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="70" y="60" font-size="12" font-weight="bold" fill="white" text-anchor="middle">Attacker</text>
+
+                                <!-- Victim -->
+                                <rect x="30" y="120" width="80" height="50" fill="#dc3545" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="70" y="150" font-size="12" font-weight="bold" fill="white" text-anchor="middle">Victim</text>
+
+                                <!-- Methods -->
+                                <rect x="180" y="30" width="140" height="140" fill="#fff3cd" stroke="#ffc107" stroke-width="2" rx="5"/>
+                                <text x="250" y="55" font-size="12" font-weight="bold" text-anchor="middle">Attack Methods</text>
+                                <text x="250" y="80" font-size="10" text-anchor="middle">• Masquerading</text>
+                                <text x="250" y="100" font-size="10" text-anchor="middle">• Traffic Analysis</text>
+                                <text x="250" y="120" font-size="10" text-anchor="middle">• Leakage</text>
+                                <text x="250" y="140" font-size="10" text-anchor="middle">• DoS Attack</text>
+
+                                <!-- Security -->
+                                <rect x="380" y="80" width="100" height="60" fill="#28a745" stroke="#333" stroke-width="2" rx="5"/>
+                                <text x="430" y="115" font-size="12" font-weight="bold" fill="white" text-anchor="middle">Security</text>
+
+                                <line x1="110" y1="100" x2="180" y2="100" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="5,3"/>
+                                <line x1="320" y1="110" x2="380" y2="110" stroke="#28a745" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO5</span>
+                        <span>BTL: BTL3 (Apply)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6.b SET-2: Access Control -->
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>6.b) What are Access Control Lists? Explain Access Control in detail. (6M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Access Control List (ACL) Definition:</strong></p>
+                        <p>ACL is a list of permissions attached to a file or resource that specifies which users or groups can access it and what operations they can perform.</p>
+
+                        <p><strong>Components of ACL:</strong></p>
+                        <ul>
+                            <li><strong>User/Group ID:</strong> Who has the permission</li>
+                            <li><strong>Permission Type:</strong> Read, Write, Execute</li>
+                            <li><strong>Access Mode:</strong> Allow or Deny</li>
+                        </ul>
+
+                        <p><strong>Types of Permissions:</strong></p>
+                        <ul>
+                            <li><strong>Read (r):</strong> View file contents</li>
+                            <li><strong>Write (w):</strong> Modify file</li>
+                            <li><strong>Execute (x):</strong> Run program</li>
+                        </ul>
+
+                        <p><strong>Access Control Models:</strong></p>
+                        <ul>
+                            <li><strong>Discretionary Access Control (DAC):</strong> Owner decides permissions</li>
+                            <li><strong>Mandatory Access Control (MAC):</strong> System enforces rules</li>
+                            <li><strong>Role-Based Access Control (RBAC):</strong> Based on user roles</li>
+                        </ul>
+
+                        <div class="key-point">
+                            <strong>Example:</strong> Windows file ACL shows: Everyone - Read, Admin - Full Control, User1 - Write
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO5</span>
+                        <span>BTL: BTL2 (Understand)</span>
+                        <span>Marks: 6M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SET-2 Q.7 -->
+            <div class="section-title">Set 2: CPU Scheduling Algorithms (Q.7 - SET 2)</div>
+
+            <div class="question-block">
+                <div class="question-title" onclick="toggleAnswer(this)">
+                    <span>7. Explain Priority Scheduling and Round Robin algorithms with suitable example. (12M)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-content">
+                    <div class="answer-text">
+                        <p><strong>Example Process Data (All arrive at time 0):</strong></p>
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                            <tr style="background: #667eea; color: white;">
+                                <th style="padding: 8px; border: 1px solid #ddd;">Process</th>
+                                <th style="padding: 8px; border: 1px solid #ddd;">Burst Time</th>
+                                <th style="padding: 8px; border: 1px solid #ddd;">Priority (1=Highest)</th>
+                            </tr>
+                            <tr><td style="padding: 8px; border: 1px solid #ddd;">P1</td><td style="padding: 8px; border: 1px solid #ddd;">10</td><td style="padding: 8px; border: 1px solid #ddd;">3 (Low)</td></tr>
+                            <tr><td style="padding: 8px; border: 1px solid #ddd;">P2</td><td style="padding: 8px; border: 1px solid #ddd;">5</td><td style="padding: 8px; border: 1px solid #ddd;">1 (High)</td></tr>
+                            <tr><td style="padding: 8px; border: 1px solid #ddd;">P3</td><td style="padding: 8px; border: 1px solid #ddd;">8</td><td style="padding: 8px; border: 1px solid #ddd;">2 (Medium)</td></tr>
+                        </table>
+
+                        <p><strong>Priority Scheduling (Non-preemptive):</strong></p>
+                        <p>In priority scheduling, processes are executed based on their priority. Higher priority processes execute first.</p>
+
+                        <p><strong>Working:</strong></p>
+                        <ul>
+                            <li>P2 has highest priority (1), executes first</li>
+                            <li>Then P3 (priority 2)</li>
+                            <li>Finally P1 (priority 3)</li>
+                        </ul>
+
+                        <p><strong>Gantt Chart:</strong></p>
+                        <div style="background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px; text-align: center;">
+                            <span style="margin-right: 10px;">|</span>
+                            <span style="background: #ffd700; padding: 5px 15px; margin-right: 10px;">P2</span>
+                            <span style="background: #9b59b6; padding: 5px 15px; margin-right: 10px;">P3</span>
+                            <span style="background: #ff6b6b; padding: 5px 15px; margin-right: 10px;">P1</span>
+                            <span style="margin-left: 10px;">|</span>
+                        </div>
+                        <p style="text-align: center;">0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;13 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;23</p>
+
+                        <p><strong>Calculations:</strong></p>
+                        <ul>
+                            <li>Completion Time: P2=5, P3=13, P1=23</li>
+                            <li>Turnaround Time: P2=5-0=5, P3=13-0=13, P1=23-0=23</li>
+                            <li>Waiting Time: P2=0, P3=5, P1=13</li>
+                            <li><strong>Avg Waiting Time:</strong> (0+5+13)/3 = <strong>6 ms</strong></li>
+                        </ul>
+
+                        <p><strong>Round Robin (Time Quantum = 4):</strong></p>
+                        <p>In Round Robin, each process gets equal CPU time in cyclic order. This is a preemptive algorithm.</p>
+
+                        <p><strong>Working:</strong></p>
+                        <ul>
+                            <li>Each process gets CPU for 4 units at a time</li>
+                            <li>Processes are cycled through</li>
+                            <li>Fair allocation - no process starves</li>
+                        </ul>
+
+                        <p><strong>Gantt Chart:</strong></p>
+                        <div style="background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px; text-align: center; overflow-x: auto;">
+                            <span style="background: #ff6b6b; padding: 5px 8px; margin: 2px;">P1</span>
+                            <span style="background: #ffd700; padding: 5px 8px; margin: 2px;">P2</span>
+                            <span style="background: #9b59b6; padding: 5px 8px; margin: 2px;">P3</span>
+                            <span style="background: #ff6b6b; padding: 5px 8px; margin: 2px;">P1</span>
+                            <span style="background: #ffd700; padding: 5px 8px; margin: 2px;">P2</span>
+                            <span style="background: #9b59b6; padding: 5px 8px; margin: 2px;">P3</span>
+                        </div>
+                        <p style="text-align: center;">0-4 | 4-8 | 8-12 | 12-16 | 16-18 | 18-23</p>
+
+                        <p><strong>Calculations:</strong></p>
+                        <ul>
+                            <li>Completion Time: P1=23, P2=18, P3=23</li>
+                            <li>Turnaround Time: P1=23-0=23, P2=18-0=18, P3=23-0=23</li>
+                            <li>Waiting Time: P1=4+8=12, P2=8, P3=4+12=16</li>
+                            <li><strong>Avg Waiting Time:</strong> (12+8+16)/3 = <strong>12 ms</strong></li>
+                        </ul>
+
+                        <div class="diagram">
+                            <svg viewBox="0 0 450 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Priority -->
+                                <rect x="30" y="30" width="150" height="80" fill="#28a745" stroke="#28a745" stroke-width="2" rx="5"/>
+                                <text x="105" y="65" font-size="14" font-weight="bold" fill="white" text-anchor="middle">Priority Scheduling</text>
+                                <text x="105" y="90" font-size="12" fill="white" text-anchor="middle">Avg Wait: 6 ms</text>
+                                <text x="105" y="105" font-size="10" fill="white" text-anchor="middle">Can cause starvation</text>
+
+                                <!-- Round Robin -->
+                                <rect x="220" y="30" width="150" height="80" fill="#667eea" stroke="#667eea" stroke-width="2" rx="5"/>
+                                <text x="295" y="65" font-size="14" font-weight="bold" fill="white" text-anchor="middle">Round Robin</text>
+                                <text x="295" y="90" font-size="12" fill="white" text-anchor="middle">Avg Wait: 12 ms</text>
+                                <text x="295" y="105" font-size="10" fill="white" text-anchor="middle">No starvation</text>
+                            </svg>
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Comparison:</strong> Priority Scheduling gives better average waiting (6ms) but can cause starvation for low-priority processes. Round Robin is fair - all processes get equal time, but higher average waiting time (12ms).
+                        </div>
+                    </div>
+                    <div class="meta-info">
+                        <span>CO: CO3</span>
+                        <span>BTL: BTL3 (Apply)</span>
+                        <span>Marks: 12M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Important Notes Section -->
+            <div class="section-title">⭐ Quick Revision Tips</div>
+            <div style="background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 5px solid #667eea;">
+                <p style="margin-bottom: 15px; line-height: 1.8;">
+                    <strong>Remember these before exam:</strong>
+                </p>
+                <ul style="margin-left: 25px; line-height: 2;">
+                    <li><strong>Q.1:</strong> Simple definitions + practical examples (5 questions)</li>
+                    <li><strong>Q.2-Q.7:</strong> Choose ANY 4 questions, covering all units</li>
+                    <li><strong>Diagrams:</strong> Always draw when asked - shows understanding</li>
+                    <li><strong>Time Management:</strong> ~12-14 minutes per question</li>
+                    <li><strong>Write:</strong> Short, simple, crisp answers - examiners like clear explanations</li>
+                    <li><strong>Examples:</strong> Use real-world examples to support answers</li>
+                    <li><strong>BTL:</strong> Higher BTL (4, 5, 6) = more detailed answer needed</li>
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        function toggleAnswer(element) {
+            const answerContent = element.nextElementSibling;
+            const icon = element.querySelector('.toggle-icon');
+            
+            answerContent.classList.toggle('show');
+            icon.classList.toggle('open');
+        }
+        
+        // Smooth scroll on page load
+        window.addEventListener('scroll', function() {
+            // Optional: Add any scroll-based animations here
+        });
+    </script>
+</body>
+</html>
